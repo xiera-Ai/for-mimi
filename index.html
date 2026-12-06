@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f1ebe6">
+<title>For Mimi</title>
+<meta name="description" content="A small film of roses, silk and a letter, made for Mimi.">
+<meta property="og:title" content="For Mimi">
+<meta property="og:description" content="A gift wrapped in silk, sealed with love.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%236d1229'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='34' text-anchor='middle' fill='%23e7cf9c'%3EM%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="f001.webp" as="fetch" crossorigin>
+<link rel="preload" href="font_saintdelafield.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font_cormorant_italic.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Cormorant Garamond";font-style:normal;font-weight:500;font-display:swap;src:url(font_cormorant.woff2) format("woff2")}
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:400 500;font-display:swap;src:url(font_cormorant_italic.woff2) format("woff2")}
+@font-face{font-family:Cinzel;font-style:normal;font-weight:400 500;font-display:swap;src:url(font_cinzel.woff2) format("woff2")}
+@font-face{font-family:"Mrs Saint Delafield";font-style:normal;font-weight:400;font-display:block;src:url(font_saintdelafield.woff2) format("woff2")}
+/* For Mimi — one continuous film, scrubbed by scroll.
+   Every scene is a real photograph or a real video shot on its own final backdrop: nothing is cut out
+   except the small 3D roses that fly, which were filmed on green and keyed. */
+:root{--wine:#5b0e22;--garnet:#8e1a37;--navy:#1b2442;--gold:#b8925a;--gold2:#e7cf9c;--ivory:#fbf3e7;--ink:#2a1520;
+  --serif:"Cormorant Garamond","Cormorant",Georgia,serif;--caps:Cinzel,"Trajan Pro",Georgia,serif;--hand:"Mrs Saint Delafield","Pinyon Script",cursive}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none;background:#efe7e2;transition:background-color 1.2s}
+body{margin:0;color:var(--ink);font:16px/1.5 var(--serif);background:transparent;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;border:0;background:none}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+
+/* the stage: full screen on phones, a 9:16 column on wide screens */
+#stage{position:fixed;top:0;bottom:0;left:50%;width:min(100vw,56.25vh);translate:-50% 0;overflow:hidden;background:#e9e1dc;box-shadow:0 0 120px rgba(40,10,20,.18)}
+#film{position:absolute;display:block;background:#efe7e2;pointer-events:none}
+.ov{position:absolute;inset:0;pointer-events:none}
+#img{position:absolute;pointer-events:none}
+#imgz{position:absolute;inset:0;will-change:transform}
+/* words written in ink on the real card, the moment it leaves the envelope */
+#envText{visibility:hidden;position:absolute;left:29%;top:26.3%;width:43%;height:10.8%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;opacity:0;mix-blend-mode:multiply}
+#envText small{font-family:var(--caps);font-size:calc(var(--ew)*.015);letter-spacing:.5em;padding-left:.5em;color:#8a6a3a}
+#envText b{font-weight:400;font-family:var(--hand);font-size:calc(var(--ew)*.097);line-height:1;color:var(--wine);padding:0 .2em;margin:.02em 0 .04em}
+#envText i{font-family:var(--serif);font-style:italic;font-size:calc(var(--ew)*.027);color:var(--navy)}
+
+/* the last scene: her photograph, softly out of focus, behind the letter */
+#endBg{position:absolute;inset:0;opacity:0;background:#3a0a16 url(s_end.webp) center/cover;will-change:opacity,transform;z-index:1}
+#endBg:after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 50% 45%,transparent 40%,rgba(30,3,12,.55))}
+
+/* the letter */
+#letter{position:absolute;left:50%;top:50%;width:min(88%,460px);aspect-ratio:4/4.75;translate:-50% -50%;opacity:0;z-index:2;will-change:transform,opacity}
+#letter .paper{position:absolute;inset:0;background:url(card.webp) 0 0/100% 100%;filter:drop-shadow(0 26px 40px rgba(20,2,8,.45))}
+#letter .tx{position:absolute;inset:12% 11% 9.5%;display:flex;flex-direction:column;align-items:center;text-align:center}
+#letter .to{font-family:var(--hand);color:var(--wine);font-size:var(--to,54px);line-height:1;margin-top:.1em}
+#letter .orn{display:flex;align-items:center;gap:10px;width:62%;margin:.45em 0 1.1em;color:var(--gold)}
+#letter .orn:before,#letter .orn:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+#letter .orn:after{background:linear-gradient(90deg,var(--gold),transparent)}
+#letter .orn i{width:6px;height:6px;rotate:45deg;border:1px solid var(--gold);display:block}
+#letter p{margin:0;font-family:var(--serif);font-style:italic;font-weight:500;color:var(--navy);font-size:var(--fs,19px);line-height:1.42;text-wrap:pretty}
+#letter p em{color:var(--garnet);font-style:italic}
+#letter .from{position:absolute;right:0;bottom:0;text-align:right}
+#letter .fl{display:block;width:calc(var(--sg,58px)*1.55);height:auto;margin:-.1em -.1em 0 auto}#letter .fl path{stroke-dasharray:160;stroke-dashoffset:160}
+#letter .from small{display:block;font-family:var(--serif);font-style:italic;color:var(--wine);font-size:calc(var(--fs,19px)*.86);letter-spacing:.01em}
+#letter .sg{display:block;position:relative;font-family:var(--hand);font-weight:400;color:var(--gold);font-size:var(--sg,58px);line-height:1;margin-top:.02em;margin-right:-.05em;letter-spacing:.01em;
+  background:linear-gradient(100deg,#9c7339,#d9b878 45%,#8a6230);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;clip-path:inset(0 100% 0 0);padding:0 .15em .1em}
+.ink{display:inline-block;clip-path:inset(-20% 100% -20% 0)}
+
+/* words */
+#words{z-index:4}
+.m{position:absolute;left:9%;right:9%;margin:0;opacity:0;isolation:isolate;text-align:center;font-family:var(--serif);font-style:italic;font-weight:500;
+  font-size:clamp(30px,8.9vw,50px);line-height:1.06;letter-spacing:-.005em;text-wrap:balance;color:var(--wine)}
+.m em{font-style:italic;color:var(--garnet)}
+.m small{display:flex;align-items:center;justify-content:center;gap:.7em;font-family:var(--caps);font-style:normal;font-weight:500;font-size:11px;letter-spacing:.42em;color:var(--gold);margin-bottom:1.1em;padding-left:.42em}
+.m small:before,.m small:after{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
+.m.navy{color:var(--navy)}.m.navy em{color:var(--garnet)}
+.m.lite{color:var(--ivory);text-shadow:0 2px 14px rgba(40,4,14,.5)}.m.lite em{color:var(--gold2)}.m.lite small{color:var(--gold2)}
+.w{display:inline-block;vertical-align:top;overflow:hidden;padding:.06em .05em .16em;margin:-.06em 0 -.16em}.w>span{display:inline-block;will-change:transform,opacity}
+#nameBox{position:absolute;left:0;right:0;top:7%;text-align:center;opacity:0}
+#nm{display:block;font-family:var(--hand);font-size:clamp(96px,33vw,170px);line-height:1;color:var(--wine);text-shadow:0 10px 40px rgba(91,14,34,.12);padding:0 .2em}
+#sub{display:block;font-family:var(--caps);font-size:clamp(10px,2.9vw,13px);letter-spacing:.38em;color:#9a7444;margin-top:.2em;padding-left:.38em}
+.scrim{position:absolute;left:-8%;right:-8%;top:-45%;bottom:-45%;z-index:-1;background:radial-gradient(closest-side,rgba(50,4,16,.42),transparent 75%);opacity:0}
+
+#fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+
+/* gate */
+#gate{position:absolute;inset:0;z-index:6;display:grid;align-content:space-between;justify-items:center;padding:max(11%,calc(env(safe-area-inset-top) + 44px)) 8% max(9%,calc(env(safe-area-inset-bottom) + 28px));cursor:pointer}
+#gate .for{text-align:center;color:var(--wine)}
+#gate .for small{display:block;font-family:var(--caps);font-size:clamp(10px,2.8vw,12px);letter-spacing:.45em;color:var(--gold);padding-left:.45em}
+#gate .for b{display:block;font-weight:400;font-family:var(--hand);font-size:clamp(84px,28vw,140px);line-height:1;margin:.05em 0 .02em;padding:0 .2em}
+#gate .for span{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(17px,4.8vw,22px);color:#7a4d58}
+#open{min-height:54px;padding:15px 30px 15px 34px;border-radius:999px;background:linear-gradient(180deg,#6d1229,#4f0b1d);color:var(--ivory);font-family:var(--caps);font-size:12px;letter-spacing:.32em;
+  box-shadow:0 16px 40px rgba(70,8,24,.35),inset 0 0 0 1px rgba(231,207,156,.45),inset 0 1px 0 rgba(255,255,255,.12);display:flex;align-items:center;gap:14px;transition:transform .15s,opacity .4s}
+#open:active{transform:scale(.96)}#open[disabled]{opacity:.55;cursor:default}
+#ld{position:absolute;left:0;right:0;bottom:max(3.2%,calc(env(safe-area-inset-bottom) + 6px));margin:0;text-align:center;font-family:var(--caps);font-size:9.5px;letter-spacing:.34em;padding-left:.34em;color:#9a7444;opacity:.85;transition:opacity .5s}
+#buf{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid rgba(231,207,156,.25);border-top-color:var(--gold2);opacity:0;transition:opacity .3s;animation:spin 1s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+#open i{display:block;width:40px;height:1px;background:rgba(231,207,156,.25);overflow:hidden}#open i b{display:block;height:100%;width:0;background:var(--gold2);transition:width .3s}
+
+#ui{position:fixed;inset:0;z-index:8;pointer-events:none}
+#hint{position:absolute;left:50%;bottom:calc(max(18px,env(safe-area-inset-bottom)) + 96px);translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--caps);font-size:11px;letter-spacing:.42em;padding-left:.42em;color:var(--ivory);text-shadow:0 1px 12px rgba(40,4,14,.75);opacity:0;transition:opacity .6s;pointer-events:none}
+#hint i{order:-1;width:14px;height:14px;border-left:1.5px solid currentColor;border-top:1.5px solid currentColor;rotate:45deg;filter:drop-shadow(0 1px 6px rgba(40,4,14,.7));animation:up 1.6s ease-in-out infinite}
+@keyframes up{0%{transform:translate(4px,4px);opacity:0}40%{opacity:1}100%{transform:translate(-8px,-8px);opacity:0}}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.pill{position:absolute;pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .6s,transform .15s}
+#snd{right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--gold2);background:rgba(52,7,19,.55);box-shadow:inset 0 0 0 1px rgba(231,207,156,.4)}
+#snd svg{width:18px;height:18px}#snd.off .wave{opacity:0}
+#more{left:50%;translate:-50% 0;bottom:max(14px,calc(env(safe-area-inset-bottom) + 6px));display:flex;flex-direction:column;align-items:center;gap:5px;padding:4px 10px}
+#more img{width:62px;height:62px;filter:drop-shadow(0 8px 14px rgba(40,4,12,.45));transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+#more span{font-family:var(--caps);font-size:9.5px;letter-spacing:.38em;padding-left:.38em;color:var(--ivory);text-shadow:0 1px 10px rgba(30,2,10,.7)}
+#more:active img{transform:scale(.88) rotate(-8deg)}
+#more.pulse img{animation:pulse 1.2s ease-out}
+@keyframes pulse{0%{transform:scale(1)}30%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media (hover:hover) and (pointer:fine){#more:hover img{transform:scale(1.06) rotate(-4deg)}#open:hover{filter:brightness(1.12)}}
+@media (prefers-reduced-motion:reduce){#hint i,#buf{animation:none}}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="film" aria-hidden="true"></canvas>
+  <div class="ov" aria-hidden="true"><div id="img"><div id="imgz"><div id="envText"><small>FOR</small><b>Mimi</b><i>with all my love</i></div></div></div></div>
+  <div class="ov" id="end" aria-hidden="true">
+    <div id="endBg"></div>
+    <div id="letter"><div class="paper"></div><div class="tx">
+      <div class="to">Mimi,</div><div class="orn"><i></i></div>
+      <p id="cardText">this little garden is yours. Whenever the days feel heavy, come back here and remember how <em>deeply</em> you are loved.</p>
+      <div class="from"><small>forever yours,</small><span class="sg">Anas</span><svg class="fl" viewBox="0 0 120 16" aria-hidden="true"><path d="M3 11 C 30 4, 62 3, 96 7 C 104 8, 110 10, 117 6 C 112 12, 104 13, 96 11" fill="none" stroke="url(#flg)" stroke-width="1.1" stroke-linecap="round"/><defs><linearGradient id="flg" x1="0" x2="1"><stop offset="0" stop-color="#9c7339" stop-opacity="0"/><stop offset=".35" stop-color="#c9a464"/><stop offset="1" stop-color="#8a6230"/></linearGradient></defs></svg></div>
+    </div></div>
+  </div>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="ov" id="words">
+    <div id="nameBox"><span id="nm">Mimi</span><span id="sub">a garden grown for you</span></div>
+    <p class="m" id="t1"><small>I</small>Of all the beautiful things, you are my <em>favorite.</em></p>
+    <p class="m navy" id="t2"><small>II</small>I would choose you in <em>every</em> season.</p>
+    <p class="m lite" id="t3"><span class="scrim"></span><small>III</small>Even the sky would rain <em>roses</em> for you.</p>
+    <p class="m navy" id="t4"><small>IV</small>The world looks prettier when <em>you laugh.</em></p>
+    <p class="m lite" id="t5"><span class="scrim"></span><small>V</small>Some people make the world <em>softer</em> just by being in it.</p>
+    <p class="m lite" id="t6"><span class="scrim"></span><small>VI</small>Every petal here is a little <em>thank you.</em></p>
+  </div>
+  <div id="gate">
+    <div class="for"><small>a gift for</small><b>Mimi</b><span>wrapped in silk, sealed with love</span></div>
+    <button id="open" disabled aria-label="Open your gift"><span>OPEN</span><i><b></b></i></button>
+    <p id="ld" role="status" aria-live="polite">preparing your gift</p>
+  </div>
+</div>
+<div id="ui">
+  <div id="buf" aria-hidden="true"></div>
+  <div id="hint" aria-hidden="true"><span>scroll</span><i></i></div>
+  <button class="pill" id="snd" aria-label="Music on or off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+  <button class="pill" id="more" aria-label="More roses"><img src="seal.webp" alt=""><span>MORE ROSES</span></button>
+</div>
+<div id="track" aria-hidden="true"></div>
+<audio id="music" src="music.mp3" loop preload="none"></audio>
+
+<script src="gsap.min.js"></script>
+<script src="lenis.min.js"></script>
+<script>
+{
+try{history.scrollRestoration='manual'}catch(e){}scrollTo(0,0);
+const $=s=>document.querySelector(s),TOUCH=matchMedia('(pointer:coarse)').matches||(navigator.maxTouchPoints||0)>1;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,DEBUG=/[?&]debug/.test(location.search);
+/* quality tiers. The first guess uses hints the browser offers (cores, memory, screen); the real decision is made
+   from measurements: how long this device takes to decode one sheet of the film, and how steady its frames are
+   while the film moves. A tier only changes how sharp the frames are kept in memory, the canvas resolution and how
+   many petals fly: every scene, word and transition stays the same in all three. */
+const TIERS=[
+  {name:'performance',res:[864,1536],dpr:1,ah:7, back:2,amb:.55,burst:.5, cap:90, dec:1,blobs:45},
+  {name:'balanced',   res:null,dpr:2,ah:9,back:3,amb:.8, burst:.75,cap:150,dec:2,blobs:80},
+  {name:'high',       res:null,       dpr:2,  ah:14,back:4,amb:1,  burst:1,  cap:260,dec:3,blobs:1e9}];
+const CORES=navigator.hardwareConcurrency||4,MEMH=navigator.deviceMemory||(TOUCH?3:8);
+let TIER=TOUCH?((MEMH>=6&&CORES>=6)?2:(MEMH>=3&&CORES>=4)?1:0):(MEMH>=4&&CORES>=4?2:1);
+let TP=TIERS[TIER];const DPR=Math.min(devicePixelRatio||1,TP.dpr);
+const STATS={decode:[],tierLog:[TIERS[TIER].name+' (hint)'],gated:0,longTasks:0};
+try{new PerformanceObserver(l=>{STATS.longTasks+=l.getEntries().length}).observe({type:'longtask',buffered:true})}catch(e){}
+function setTier(n,why){n=Math.max(0,Math.min(2,n));if(n===TIER)return;TIER=n;TP=TIERS[n];STATS.tierLog.push(TP.name+' ('+why+')');if(typeof size==='function'&&SW)size()}
+document.documentElement.style.overflow='hidden';
+
+/* ---------------- the film's script ----------------
+   k: v = video (image sequence scrubbed by scroll), h = hold on a still, w = silk-wave wipe between stills */
+const SEG=[ // must match the rendered film (render.py) second for second
+  {k:'v',seq:'va',d:3.0},      // the bow unties, the silk parts, the bouquet appears
+  {k:'v',seq:'sway',d:6.0},    // the bouquet stirs gently: her name, then line one
+  {k:'v',seq:'rose',d:5.0},    // one long-stemmed rose rises out of the heart of the bouquet and falls
+  {k:'h',img:'rosefall',d:1.1},
+  {k:'v',seq:'vc',d:5.5},      // it blooms into a cascade; the silk turns crimson
+  {k:'h',img:'rain',d:1.2},
+  {k:'v',seq:'vt1',d:3.0},     // the crimson silk lifts away like a sail: ivory underneath
+  {k:'h',img:'cream',d:2.6},
+  {k:'v',seq:'vt2',d:3.0},     // burgundy satin pours down over the ivory
+  {k:'h',img:'deepred',d:3.9},
+  {k:'v',seq:'vt3',d:10.3},     // petals swirl; the sealed letter is waiting underneath
+  {k:'h',img:'envc',d:.4},
+  {k:'v',seq:'ve',d:4.3},      // the envelope opens; the card rises once
+  {k:'h',img:'envo3',d:6.4},   // ink, then we fall into the letter; it pulls back over her photograph
+];
+let T=0;SEG.forEach(s=>{s.t0=T;T+=s.d;s.t1=T});const TOTAL=T;
+const at=i=>SEG[i].t0;
+
+
+/* ---------------- the film: Apple-style frame sequence ----------------
+   20 frames a second, four to a sheet; sheets near the camera are decoded off the main thread, the rest wait as
+   compressed files. When she rests on a moment, the crisp full-resolution photograph is drawn instead of a frame. */
+const mk=s=>{const i=new Image();i.decoding='async';i.src=s;if(i.decode)i.decode().catch(()=>{});return i};
+const ok=i=>i&&(i.width>0||i.naturalWidth>0)&&(i.complete===undefined||i.complete);
+const ATL={red:mk('atlas_red.webp'),white:mk('atlas_white.webp')};
+const range=(p,n,skip=[])=>Array.from({length:n},(_,i)=>p+i).filter(x=>!skip.includes(x));
+const PET={red:range('p',26,['p17','p18']).map(n=>mk(''+n+'.webp')),jouri:range('jp',13).map(n=>mk(''+n+'.webp')),white:range('wp',4).map(n=>mk(''+n+'.webp')),ful:range('fl',6).map(n=>mk(''+n+'.webp'))};
+const STILL={};['rosefall','rain','cream','deepred','envc','envo3'].forEach(k=>{STILL[k]=null; // decoded ahead in the background, so showing one never costs a frame
+  const go=n=>fetch('s_'+k+'.webp').then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>createImageBitmap(b)).then(b=>{STILL[k]=b;dirty=true;if(!ready)tickReady()}).catch(()=>{if(n<4)setTimeout(()=>go(n+1),600*Math.pow(2,n));else STILL[k]=mk('s_'+k+'.webp')});go(0)});
+const FR=20,NFR=Math.round(TOTAL*FR)+1,NSH=Math.ceil(NFR/4);
+const SHT=[];let inflight=0,decN=0,fails=0;
+function sheet(j){return SHT[j]||(SHT[j]={im:null,bmp:null,st:0,dec:false,fail:0,retry:0})}
+function req(j){if(j<0||j>=NSH)return false;const s=sheet(j);if(s.st||performance.now()<s.retry)return false;s.st=1;inflight++;
+  fetch('f'+String(j+1).padStart(3,'0')+'.webp').then(r=>{if(!r.ok)throw 0;return r.blob()})
+    .then(b=>{inflight--;s.im=b;s.st=2;s.fail=0;if(!ready)tickReady()})
+    .catch(()=>{inflight--;s.st=0;s.fail++;fails++;s.retry=performance.now()+Math.min(8000,400*Math.pow(2,s.fail));if(!ready)tickReady()});return true}
+// before OPEN: the first moves of the film, fetched and decoded, plus the pictures they rest on
+const FIRST=Math.ceil((SEG[0].d+SEG[1].d*.5)*FR/4);
+let ready=false,probed=false;const bar=$('#open b'),ld=$('#ld');
+function tickReady(){let got=0,dec=0,bad=0;const ND=Math.min(FIRST,TP.ah-1)+1;for(let j=0;j<=FIRST;j++){const s=SHT[j];if(!s)continue;if(s.st===2||s.bmp)got++;if(s.bmp&&j<ND)dec++;if(s.fail>=3)bad++}
+  const p=Math.min(1,(got+dec)/(FIRST+1+ND));bar.style.width=(p*100).toFixed(1)+'%';
+  if(bad&&!navigator.onLine)ld.textContent='waiting for the internet…';else if(bad)ld.textContent='slow connection, still loading…';else ld.textContent='preparing your gift  '+Math.round(p*100)+'%';
+  if(got>FIRST&&dec>=ND&&probed&&stillsReady())setReady()}
+function stillsReady(){return ['rosefall','rain'].every(k=>STILL[k])}
+function setReady(){if(ready)return;ready=true;bar.style.width='100%';$('#open').disabled=false;ld.textContent='tap to open';ld.style.opacity=.6}
+addEventListener('online',()=>{for(const s of SHT)if(s)s.retry=0;pump()});
+let camJ=0,camDir=1;
+function decode(j,s){s.dec=true;decN++;const t0=performance.now();const res=TP.res;
+  (res?createImageBitmap(s.im,{resizeWidth:res[0],resizeHeight:res[1],resizeQuality:'high'}).catch(()=>createImageBitmap(s.im)):createImageBitmap(s.im))
+    .then(b=>{decN--;s.dec=false;if(!s.im){b.close();return}const ms=performance.now()-t0;STATS.decode.push(ms);if(STATS.decode.length>60)STATS.decode.shift();
+      if(!probed){probed=true;/* the first decode is the probe: a slow decoder gets lighter frames from the start */
+        if(ms>260)setTier(0,'decode '+Math.round(ms)+'ms');else if(ms>120&&TIER>1)setTier(1,'decode '+Math.round(ms)+'ms');else if(ms<45&&TIER<2&&MEMH>=4&&!TOUCH)setTier(2,'decode '+Math.round(ms)+'ms')}
+      if(s.bmp)try{s.bmp.close()}catch(e){}s.bmp=b;dirty=true;if(!ready)tickReady()})
+    .catch(()=>{decN--;s.dec=false})}
+function pump(){if(document.hidden)return;
+  const AH=TP.ah,BK=TP.back;
+  // 1. fetch: a long way ahead in the direction she is going, a little behind
+  const want=[];for(let d=0;d<AH+30;d++)want.push(camJ+camDir*d);for(let d=1;d<=BK+6;d++)want.push(camJ-camDir*d);
+  for(const j of want){if(inflight>=5)break;req(j)}
+  if(inflight<2&&TP.blobs>NSH)for(let j=0;j<NSH&&inflight<2;j++)req(j);
+  // 2. decode: nearest first, never more than the tier allows at once, so decoding never piles onto one frame
+  const lo=camDir>0?camJ-BK:camJ-AH,hi=camDir>0?camJ+AH:camJ+BK;
+  for(let d=0;d<=AH&&decN<TP.dec;d++)for(const j of [camJ+camDir*d,camJ-camDir*d]){if(j<lo||j>hi||j<0||j>=NSH||decN>=TP.dec)continue;const s=SHT[j];if(s&&s.st===2&&!s.bmp&&!s.dec)decode(j,s)}
+  // 3. release: bitmaps outside the window, compressed sheets far away (phones fetch them again when needed)
+  for(let j=0;j<NSH;j++){const s=SHT[j];if(!s)continue;
+    if(s.bmp&&(j<lo-1||j>hi+1)){try{s.bmp.close()}catch(e){}s.bmp=null}
+    if(s.st===2&&!s.dec&&Math.abs(j-camJ)>TP.blobs){s.im=null;s.st=0}}}
+for(let j=0;j<=FIRST;j++)req(j);setInterval(pump,100);
+function srcOf(f){f=Math.max(0,Math.min(NFR-1,f));const s=SHT[f>>2];return s?s.bmp:null}
+/* how far the film may run from time t in direction dir before it reaches a frame that is not decoded yet.
+   The film waits there (for a moment, with a quiet loader) instead of jumping or showing an old frame. */
+function needsFrame(t){const i=segAt(t),s=SEG[i];if(s.k==='h'&&ok(STILL[s.img])&&t-s.t0>=(s.img==='rosefall'?.3:0)+.45)return false;
+  if(t>=DIS.a&&t<=DIS.b+.05&&ok(STILL.envc))return t<DIS.a+.05;return true}
+function reach(t,dir){let f=Math.floor(t*FR);const lim=dir>0?NFR-1:0;
+  for(let k=0;k<400;k++){const tf=f/FR;if(needsFrame(tf)||needsFrame(tf+.049)){if(!srcOf(f)||(dir>0&&f<NFR-1&&!srcOf(f+1)))return dir>0?Math.max(t,tf-0.001):Math.min(t,tf+1/FR)}
+    if(f===lim)return dir>0?TOTAL:0;f+=dir}
+  return dir>0?f/FR:f/FR}
+const cv=$('#film'),cx=cv.getContext('2d',{alpha:false});
+let SW=0,SH,FXD=1,IR={x:0,y:0,w:0,h:0};const IA=1080/1920;
+function size(){const st=$('#stage').getBoundingClientRect();SW=st.width;SH=st.height;
+  FXD=Math.min(devicePixelRatio||1,TP.dpr);fx.width=Math.round(SW*FXD);fx.height=Math.round(SH*FXD);fc.setTransform(FXD,0,0,FXD,0,0);
+  const sa=SW/SH;let w,h;if(sa>IA){w=SW;h=SW/IA}else{h=SH;w=SH*IA}IR={x:(SW-w)/2,y:(SH-h)/2,w,h};
+  for(const el of [$('#img'),cv])Object.assign(el.style,{left:IR.x+'px',top:IR.y+'px',width:IR.w+'px',height:IR.h+'px'});
+  const fd=Math.min(devicePixelRatio||1,TP.dpr);cv.width=Math.round(IR.w*fd);cv.height=Math.round(IR.h*fd);cx.imageSmoothingQuality='high';
+  const lw=Math.min(SW*.88,460),R=document.documentElement.style;R.setProperty('--ew',IR.w+'px');R.setProperty('--fs',Math.max(16,lw*.063)+'px');R.setProperty('--to',lw*.15+'px');R.setProperty('--sg',lw*.17+'px');
+  layoutWords();dirty=true}
+const V={t:0,zoom:1,zx:.5,zy:.4};let dirty=true,lastDrawT=-1;
+function segAt(t){for(let i=0;i<SEG.length;i++)if(t<SEG[i].t1)return i;return SEG.length-1}
+/* the petals that part over the sealed envelope were a hard cut in the source video: dissolve through it instead */
+const DIS={a:1e9,b:1e9}; // the petals now part in a real film shot, no dissolve needed
+function holdStill(t){if(t>=DIS.a&&t<SEG[11].t0&&STILL.envc){const x=Math.min(1,(t-DIS.a)/(DIS.b-DIS.a));return {im:STILL.envc,a:x*x*(3-2*x),base:Math.round(DIS.a*FR)}}
+  const i=segAt(t);const s=SEG[i];if(s.k!=='h')return null;
+  const st=s.img==='rosefall'?.3:0;if(t-s.t0<st)return null;const im=STILL[s.img];
+  // the crisp photograph fades in over the last video frame, so there is no jump when she comes to rest
+  return ok(im)?{im,a:Math.min(1,(t-s.t0-st)/.45)}:null}
+let zKey='';
+function blit(bmp,f,alpha){const q=f&3,fw=bmp.width/2,fh=bmp.height/2;cx.globalAlpha=alpha;cx.drawImage(bmp,(q&1)*fw,(q>>1)*fh,fw,fh,0,0,cv.width,cv.height)}
+let lastMoveT=0,prevT=-1,wasRest=false;
+function drawFilm(){const t=V.t,now=performance.now();if(t!==prevT){prevT=t;lastMoveT=now}const isRest=now-lastMoveT>140;if(isRest!==wasRest){wasRest=isRest;dirty=true}
+  const k=V.zoom.toFixed(4)+V.zx+V.zy;if(k!==zKey){zKey=k;const z=$('#imgz');z.style.transformOrigin=(V.zx*100)+'% '+(V.zy*100)+'%';z.style.transform='scale('+V.zoom+')'}
+  const fp=Math.min(NFR-1,t*FR),f0=Math.floor(fp);const nj=((t>=DIS.a&&t<DIS.b)?Math.round(DIS.a*FR):f0)>>2;if(jumpJ<0&&nj!==camJ){camDir=nj>camJ?1:-1;camJ=nj}
+  if(!dirty&&t===lastDrawT)return;
+  const still=holdStill(t);if(still&&still.a>=1){cx.globalAlpha=1;const z=V.zoom,W=cv.width,H=cv.height;cx.drawImage(still.im,W*V.zx*(1-z),H*V.zy*(1-z),W*z,H*z);lastDrawT=t;dirty=false;return}
+  const rest=now-lastMoveT>140;let f=still&&still.base!=null?still.base:f0,fr=still&&still.base!=null?0:fp-f0;
+  if(rest&&fr>.5&&!(still&&still.base!=null)&&srcOf(f+1)){f++;fr=0}
+  const a=srcOf(f);if(!a){dirty=true;return} // never paint a frame from somewhere else in the film
+  blit(a,f,1);
+  // a short, sharp hand-over between neighbouring frames: long blends leave a ghost of anything that moves fast
+  // moving: neighbouring frames blend for smooth motion. Resting: one exact frame, never two half-frames (no ghost)
+  const bk=Math.max(0,Math.min(1,(fr-.15)/.7)),bs=bk*bk*(3-2*bk);if(bs>.02&&!rest){const b=srcOf(f+1);if(b)blit(b,f+1,bs)}
+  if(still&&still.base!=null)reveal(still.im,still.a);else if(still){cx.globalAlpha=still.a;cx.drawImage(still.im,0,0,cv.width,cv.height)}
+  cx.globalAlpha=1;lastDrawT=t;dirty=false}
+/* the petals part from the seal outwards, softly, to show the envelope underneath */
+let oc=null,ox=null;
+function reveal(im,x){const W=cv.width,H=cv.height;if(!oc){oc=document.createElement('canvas');ox=oc.getContext('2d')}if(oc.width!==W||oc.height!==H){oc.width=W;oc.height=H}
+  ox.globalCompositeOperation='source-over';ox.clearRect(0,0,W,H);ox.drawImage(im,0,0,W,H);ox.globalCompositeOperation='destination-in';
+  const cxp=W*.5,cyp=H*.505,R=Math.hypot(W,H)*.62,r1=R*(.05+x*1.25),r0=Math.max(0,r1-R*.2);
+  const g=ox.createRadialGradient(cxp,cyp,r0,cxp,cyp,Math.max(r0+1,r1));g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(1,'rgba(0,0,0,0)');ox.fillStyle=g;ox.fillRect(0,0,W,H);
+  cx.globalAlpha=1;cx.drawImage(oc,0,0)}
+
+/* page tint follows the scene, so the frame around the film on wide screens matches */
+const TINT=[[0,'#efe8e3'],[at(1),'#f1dcdc'],[at(4),'#efd6d8'],[at(5),'#6e1023'],[at(7),'#f2e8d4'],[at(9),'#5e0f1f'],[at(11),'#5a0e1d'],[at(13)+1.3,'#3a0a16']];
+let tintI=-1;function tint(t){if(SW>=innerWidth-1)return; /* on a phone the film covers the page: nothing to tint */let k=0;TINT.forEach((x,i)=>{if(t>=x[0])k=i});if(k!==tintI){tintI=k;document.documentElement.style.backgroundColor=TINT[k][1]}}
+
+/* ---------------- petals and 3D roses ---------------- */
+const fx=$('#fx'),fc=fx.getContext('2d');
+const parts=[],pool=[];const AMB={a:0,warm:0};const obj=()=>{const o=pool.pop()||{};o.at=null;o.im=null;o.grow=false;o.life=0;o.vx=0;return o};
+function kill(i){const p=parts[i];parts[i]=parts[parts.length-1];parts.pop();if(pool.length<300)pool.push(p)}let started=false;const pick=a=>a[(Math.random()*a.length)|0];
+let avoid=null; // the current line of words: petals stay off it
+function petal(kind){const set=kind==='white'?PET.white:kind==='ful'?PET.ful:kind==='jouri'?PET.jouri:PET.red;const o=obj();o.im=pick(set);o.z=14+Math.random()*16;o.fl=Math.random()*6.3;o.vf=.7+Math.random()*1.6;return o}
+function rose(big){const k=pick(['red','red','white']);const o=obj();o.at=ATL[k];o.z=(big?58:40)+Math.random()*(big?62:30);o.f=Math.random()*50;o.vf=9+Math.random()*14;return o}
+function spawnAmb(fill){const r=Math.random();const cool=tintI===4;const p=r<.12&&!cool?rose(false):petal(AMB.warm>.5?pick(['red','jouri','red']):cool?pick(['white','white','ful','jouri']):pick(['white','jouri','ful','red']));
+  Object.assign(p,{amb:1,x:Math.random()*SW,y:fill?Math.random()*SH:-50-Math.random()*SH*.2,vy:(p.at?48:30)+Math.random()*36,r:Math.random()*6.3,vr:(Math.random()-.5)*(p.at?.7:1.3),ph:Math.random()*6.3,sw:12+Math.random()*22,a:0});parts.push(p)}
+function burst(n){ // roses from everywhere: every edge, and some close enough to brush the lens
+  n=Math.round(n*TP.burst*(RM?.4:1));for(let i=0;i<n;i++){const isRose=Math.random()<.55,p=isRose?rose(true):petal(pick(['red','red','white','jouri','ful']));
+    const near=Math.random()<.14;if(near)p.z*=isRose?2.1:2.6;
+    const side=Math.random();let x,y,ang;
+    if(side<.3){x=Math.random()*SW;y=SH+30;ang=-Math.PI/2+(Math.random()-.5)*1.2}
+    else if(side<.45){x=-30;y=SH*(.3+Math.random()*.7);ang=-Math.PI/4+(Math.random()-.5)*.8}
+    else if(side<.6){x=SW+30;y=SH*(.3+Math.random()*.7);ang=-Math.PI*3/4+(Math.random()-.5)*.8}
+    else{x=Math.random()*SW;y=SH*(.15+Math.random()*.75);ang=Math.random()*Math.PI*2}
+    const v=(side>=.6?120+Math.random()*260:520+Math.random()*520);
+    Object.assign(p,{amb:0,x,y,vx:Math.cos(ang)*v,vy:Math.sin(ang)*v,r:Math.random()*6.3,vr:(Math.random()-.5)*(isRose?2.2:5),life:3.2+Math.random()*1.8,a:side>=.6?0:1,grow:side>=.6});parts.push(p)}
+  let over=parts.length-TP.cap;for(let i=0;over>0&&i<parts.length;){if(!parts[i].amb){kill(i);over--}else i++}}
+let fxEmpty=false;
+function drawFx(dt){
+  if(started){let n=0;for(const p of parts)if(p.amb)n++;const want=Math.round(AMB.a*(TOUCH?22:34)*TP.amb*(RM?.6:1));if(n<want){spawnAmb(false);if(n<want-3)spawnAmb(true)}}
+  if(!parts.length){if(!fxEmpty){fc.setTransform(1,0,0,1,0,0);fc.clearRect(0,0,fx.width,fx.height);fxEmpty=true}return}fxEmpty=false;
+  fc.setTransform(1,0,0,1,0,0);fc.clearRect(0,0,fx.width,fx.height);const D=FXD;
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];
+    if(p.amb){p.ph+=dt;p.x+=Math.sin(p.ph*1.1)*p.sw*dt;p.y+=p.vy*dt;p.a=Math.min(1,p.a+dt*1.2);if(p.y>SH+80){kill(i);continue}}
+    else{p.vy+=480*dt;p.vx*=.986;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;p.a=p.grow?Math.min(1,p.a+dt*3,p.life*1.3):Math.min(1,p.life*1.3);if(p.life<=0||p.y>SH+160){kill(i);continue}}
+    let a=p.a;if(avoid&&p.amb&&p.x>avoid.l&&p.x<avoid.r&&p.y>avoid.t&&p.y<avoid.b)a*=.12;if(a<.01)continue;
+    p.r+=p.vr*dt;const cs=Math.cos(p.r)*D,sn=Math.sin(p.r)*D;
+    if(p.at){p.f+=p.vf*dt;const im=p.at;if(im.naturalWidth){const fi=((Math.floor(p.f)%50)+50)%50,S=im.naturalWidth/10;fc.setTransform(cs,sn,-sn,cs,p.x*D,p.y*D);fc.globalAlpha=a;fc.drawImage(im,(fi%10)*S,Math.floor(fi/10)*S,S,S,-p.z/2,-p.z/2,p.z,p.z)}}
+    else{p.fl+=p.vf*dt;const im=p.im;if(im.naturalWidth){const w=p.z,h=w*im.naturalHeight/im.naturalWidth,c=Math.abs(Math.cos(p.fl)),sx=Math.max(.15,c);fc.setTransform(cs*sx,sn*sx,-sn,cs,p.x*D,p.y*D);fc.globalAlpha=a*(.72+.28*c);fc.drawImage(im,-w/2,-h/2,w,h)}}}
+  fc.globalAlpha=1;fc.setTransform(D,0,0,D,0,0)}
+
+/* ---------------- piano (soft, slow, warm) ---------------- */
+let AC,bus,playing=false,timer,nextT=0,step=0;
+function initAudio(){if(AC)return;AC=new(window.AudioContext||window.webkitAudioContext)();
+  const master=AC.createGain();master.gain.value=.34;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;lp.Q.value=.3;lp.connect(master);master.connect(AC.destination);
+  const conv=AC.createConvolver(),len=AC.sampleRate*4,ir=AC.createBuffer(2,len,AC.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3)*(i<AC.sampleRate*.02?i/(AC.sampleRate*.02):1)}
+  conv.buffer=ir;const wet=AC.createGain();wet.gain.value=.55;conv.connect(wet);wet.connect(master);bus=AC.createGain();bus.connect(lp);bus.connect(conv)}
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function key(m,t,v,len=3.6){const f=hz(m),g=AC.createGain();g.connect(bus);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(v*.42,t+.4);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+  const pan=AC.createStereoPanner?AC.createStereoPanner():null;if(pan){pan.pan.value=Math.max(-.6,Math.min(.6,(m-64)/30));g.disconnect();g.connect(pan);pan.connect(bus)}
+  [[1,1,'triangle'],[2,.42,'sine'],[3,.18,'sine'],[4,.09,'sine'],[5,.05,'sine']].forEach(([k,a,ty])=>{const o=AC.createOscillator(),q=AC.createGain();o.type=ty;o.frequency.value=f*k*(1+.0003*k*k);o.detune.value=(Math.random()-.5)*3;q.gain.setValueAtTime(a,t);q.gain.exponentialRampToValueAtTime(.0001,t+len/(1+k*.55));o.connect(q);q.connect(g);o.start(t);o.stop(t+len+.1)})}
+const PROG=[[45,52,57,60,64],[41,48,53,57,60],[48,55,60,64,67],[43,50,55,59,62]];
+const MEL=[[76,null,72,74],[72,null,69,null],[79,76,null,74],[74,null,71,72],[76,77,76,72],[69,null,72,74],[76,null,79,77],[74,null,null,null]];
+function sched(){const beat=60/58;while(nextT<AC.currentTime+1.6){const c=PROG[step%4],mel=MEL[step%8];
+  key(c[0]-12,nextT,.12,5);key(c[0],nextT+.02,.05,4.5);
+  [1,2,3,4,3,2].forEach((ix,i)=>key(c[ix],nextT+i*beat*.66,.032+(i===0?.012:0),3.2));
+  mel.forEach((m,i)=>{if(m)key(m,nextT+i*beat+(Math.random()*.02),.062,3.6)});nextT+=beat*4;step++}}
+const snd=$('#snd');
+/* the music: Chopin, Nocturne in E-flat major Op. 9 No. 2, played by Frank Lévy (Musopen, public domain) */
+const au=$('#music');
+function setSnd(on){snd.classList.toggle('off',!on);snd.setAttribute('aria-pressed',on?'true':'false')}
+function musicOn(){try{initAudio();if(AC.state!=='running')AC.resume().catch(()=>{})}catch(e){}playing=true;setSnd(true);
+  try{au.volume=0;const pr=au.play();gsap.killTweensOf(au);gsap.to(au,{volume:.9,duration:3});
+    if(pr&&pr.catch)pr.catch(()=>{playing=false;setSnd(false); // the browser said no: try again on her next touch
+      addEventListener('pointerdown',()=>{if(!playing&&wantMusic)musicOn()},{once:true})})}catch(e){playing=false;setSnd(false)}}
+function musicOff(){playing=false;setSnd(false);try{au.pause()}catch(e){}}
+let wantMusic=true;au.addEventListener('pause',()=>{if(!document.hidden&&playing){playing=false;setSnd(false)}});au.addEventListener('playing',()=>{playing=true;setSnd(true)});
+const CH=[[84,88,91,96],[83,86,91,95],[81,84,88,93],[86,89,93,98],[88,91,95,100]];let chi=0;
+function chime(){if(!wantMusic)return;initAudio();if(AC.state!=='running')AC.resume();const t=AC.currentTime+.01,c=CH[chi++%CH.length];c.forEach((m,i)=>key(m,t+i*.065,.05,2.4));key(c[0]-24,t,.06,3)}
+snd.onclick=()=>{if(playing){wantMusic=false;musicOff()}else{wantMusic=true;musicOn()}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(playing)try{au.pause()}catch(e){}AC&&AC.suspend().catch(()=>{})}else{last=lastNow=performance.now();dirty=true;if(playing){const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{playing=false;setSnd(false)})}AC&&AC.resume().catch(()=>{})}});
+
+/* ---------------- words ---------------- */
+function split(el){[...el.childNodes].forEach(n=>{
+    if(n.nodeType===1){if(n.tagName==='EM')split(n);return}
+    if(n.nodeType!==3||!n.textContent.trim())return;const f=document.createDocumentFragment();const parts=n.textContent.split(/(\s+)/);
+    parts.forEach(t=>{if(!t)return;if(!t.trim()){f.appendChild(document.createTextNode(' '));return}const s=document.createElement('span');s.className='w';s.innerHTML='<span></span>';s.firstChild.textContent=t;f.appendChild(s)});el.replaceChild(f,n)})}
+function words(el){const c=el.cloneNode(true);c.querySelectorAll('small,.scrim').forEach(x=>x.remove());el.setAttribute('aria-label',c.textContent.trim().replace(/\s+/g,' '));split(el)}
+document.querySelectorAll('.m').forEach(words);
+{const p=$('#cardText');split(p);p.querySelectorAll('.w').forEach(w=>{w.className='ink';w.innerHTML=w.textContent})}
+/* where each line sits: always in the empty part of its picture (fractions of the picture's height) */
+const PLACE={t1:.1,t2:.07,t3:.34,t4:.17,t5:.2,t6:.2};
+function layoutWords(){for(const id in PLACE){const el=$('#'+id);el.style.top=(IR.y+IR.h*PLACE[id])+'px'}
+  $('#nameBox').style.top=(IR.y+IR.h*.075)+'px'}
+
+/* ---------------- one clock ---------------- */
+let last=performance.now();
+const FT={n:0,slow:0,base:1000/60,hist:[],lastDrop:0};
+function watch(ms){const moving=TL&&(Math.abs(P.t-lastWatchT)>1e-4||autoSeg);lastWatchT=TL?P.t:0;
+  if(FT.hist.length<120){FT.hist.push(ms);if(FT.hist.length===120){const h=[...FT.hist].sort((a,b)=>a-b);FT.base=Math.max(6,h[30])}} // the screen's own refresh, 60, 90 or 120 Hz
+  if(!moving||ms>250)return;FT.n++;if(ms>FT.base*1.7)FT.slow++;
+  if(FT.n>=90){const bad=FT.slow/FT.n;const now=performance.now();if(bad>.22&&TIER>0&&now-FT.lastDrop>5000){FT.lastDrop=now;setTier(TIER-1,Math.round(bad*100)+'% slow frames')}FT.n=0;FT.slow=0}}
+let lastWatchT=0;
+function loop(now){requestAnimationFrame(loop);const ms=now-last,dt=Math.min(.05,ms/1000);last=now;watch(ms);const a0=performance.now();try{sync()}catch(e){report(e)}const a1=performance.now();try{drawFilm()}catch(e){report(e)}const a2=performance.now();try{drawFx(dt)}catch(e){report(e)}if(DEBUG){const a3=performance.now();PF.s+=a1-a0;PF.d+=a2-a1;PF.x+=a3-a2;PF.n++;PF.m=Math.max(PF.m,a3-a0)}}
+const PF={s:0,d:0,x:0,n:0,m:0};
+let repN=0;function report(e){if(repN++<5)console.warn(e)}
+addEventListener('error',ev=>report(ev.message));
+size();requestAnimationFrame(loop);
+let rt,lastW=innerWidth,lastH=innerHeight;addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{const w=innerWidth,h=innerHeight;if(TOUCH&&w===lastW&&Math.abs(h-lastH)<160)return; /* the address bar showing or hiding is not a resize */
+  lastW=w;lastH=h;size();if(TL&&!autoSeg&&lenis)lenis.scrollTo(yOf(P.t),{immediate:true})},150)});
+addEventListener('pointerdown',e=>{if(!started||RM||e.target.closest('button'))return;const r=$('#stage').getBoundingClientRect();const x=e.clientX-r.left,y=e.clientY-r.top;for(let i=0;i<Math.round(8*TP.burst);i++){const p=petal(pick(['red','white','jouri']));const a=Math.random()*6.28,v=140+Math.random()*260;Object.assign(p,{amb:0,x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-200,r:0,vr:(Math.random()-.5)*5,life:2.2,a:1});parts.push(p)}},{passive:true});
+
+/* ---------------- the scrubbed timeline ---------------- */
+const STOPS=[at(1)+.75,at(1)+2.4,at(3)+.85,at(5)+.6,at(7)+1.3,at(9)+1.1,at(9)+3.0,at(13)+1.5,TOTAL];
+function build(){
+  const tl=gsap.timeline({paused:true,defaults:{ease:'none'}});
+  tl.to(V,{t:TOTAL,duration:TOTAL,onUpdate:()=>{tint(V.t)}},0);
+  const say=(id,t0,t1)=>{const w=document.querySelectorAll(id+' .w>span');const sm=document.querySelector(id+' small'),sc=document.querySelector(id+' .scrim');
+    tl.set(id,{opacity:1,y:0},t0);
+    if(sc)tl.fromTo(sc,{opacity:0},{opacity:1,duration:.6},t0);
+    if(sm)tl.fromTo(sm,{opacity:0,y:6},{opacity:1,y:0,duration:.7,ease:'power2.out'},t0);
+    tl.fromTo(w,{yPercent:115,opacity:0},{yPercent:0,opacity:1,duration:.55,stagger:.065,ease:'power3.out'},t0+.12);
+    tl.call(()=>setAvoid(id),null,t0+.05);
+    tl.to(id,{opacity:0,y:-16,duration:.45,ease:'power1.in'},t1-.45);
+    tl.call(()=>setAvoid(null),null,t1)};
+  // her name, written in ink across the empty silk above the bouquet
+  tl.set('#nameBox',{opacity:1},at(1)-.25);
+  tl.fromTo('#nm',{clipPath:'inset(-40% 120% -40% -20%)'},{clipPath:'inset(-40% -20% -40% -20%)',duration:.8,ease:'power1.inOut'},at(1)-.25);
+  tl.fromTo('#sub',{opacity:0,letterSpacing:'.8em'},{opacity:1,letterSpacing:'.38em',duration:.6,ease:'power2.out'},at(1)+.35);
+  tl.to('#nameBox',{opacity:0,y:-18,duration:.5},at(1)+1.05);
+  say('#t1',at(1)+1.4,at(2)+.2);
+  say('#t2',at(3)-.35,at(4)+.7);
+  say('#t3',at(4)+3.3,at(6)+.3);
+  say('#t4',at(7)+.15,at(8)+.2);
+  say('#t5',at(9)+.15,at(9)+2.05);
+  say('#t6',at(9)+2.1,at(10)+.25);
+  let lastBurst=-1;tl.call(()=>{const now=performance.now();if(now-lastBurst>3000&&P.t>at(4)+2.5){lastBurst=now;burst(TOUCH?26:40)}},null,at(4)+2.6);
+  // a soft burst of real petals while the falling petals settle into a carpet over the roses
+  let lastBurst2=-1;tl.call(()=>{const now=performance.now();if(now-lastBurst2>3000){lastBurst2=now;burst(TOUCH?30:46)}},null,at(10)+3.2);
+  // the ending: the camera falls into the paper of the real letter, the paper pulls back, and it is her
+  const E=at(13);
+  // first her name is written on the card, in ink, as it leaves the envelope
+  const W0=at(12)+3.75;tl.set('#envText',{autoAlpha:1},W0-.05);
+  tl.fromTo('#envText small',{clipPath:'inset(-30% 100% -30% 0)'},{clipPath:'inset(-30% 0% -30% 0)',duration:.3,ease:'none'},W0);
+  tl.fromTo('#envText b',{clipPath:'inset(-40% 115% -40% -15%)'},{clipPath:'inset(-40% -15% -40% -15%)',duration:.7,ease:'power1.inOut'},W0+.2);
+  tl.fromTo('#envText i',{clipPath:'inset(-30% 100% -30% 0)'},{clipPath:'inset(-30% 0% -30% 0)',duration:.5,ease:'none'},W0+.85);
+  const O=1.65;
+  tl.to(V,{zoom:6.2,zx:.505,zy:.315,duration:1.3,ease:'power2.in'},E+O+.1);
+  tl.to('#envText',{autoAlpha:0,duration:.45},E+O+.75);
+    tl.set('#endBg',{opacity:1},E+O+1.37);
+  tl.fromTo('#letter',{opacity:0,scale:3.3},{opacity:1,scale:3.3,duration:.12},E+O+1.25);
+  tl.to('#letter',{scale:1,duration:1.5,ease:'power3.out'},E+O+1.38);
+  tl.fromTo('#endBg',{scale:1.12},{scale:1,duration:3.4,ease:'power1.out'},E+O+1.38);
+  tl.fromTo(['#letter .to','#letter .orn'],{opacity:0,y:8},{opacity:1,y:0,duration:.5,stagger:.15},E+O+2.25);
+  tl.fromTo('#letter .ink',{clipPath:'inset(-20% 100% -20% 0)'},{clipPath:'inset(-20% 0% -20% 0)',duration:.22,stagger:.055,ease:'none'},E+O+2.55);
+  tl.call(()=>setAvoid('#letter'),null,E+O+2.3);
+  tl.fromTo('#letter .from small',{opacity:0},{opacity:1,duration:.4},E+O+3.85);
+  tl.fromTo('#letter .sg',{clipPath:'inset(-30% 110% -30% -10%)'},{clipPath:'inset(-30% -15% -30% -10%)',duration:.65,ease:'power1.inOut'},E+O+3.95);
+  tl.fromTo('#letter .fl path',{strokeDashoffset:160},{strokeDashoffset:0,duration:.35,ease:'power2.out'},E+O+4.38);
+  tl.to(AMB,{warm:1,duration:1},E+O+2.6);
+  // the air is never empty
+  tl.to(AMB,{warm:1,duration:1},at(5)).to(AMB,{warm:0,duration:1},at(7)).to(AMB,{warm:1,duration:1},at(9));
+  tl.call(()=>{const m=$('#more');m.classList.remove('pulse');void m.offsetWidth;m.classList.add('pulse')},null,E+O+4.5);
+  return tl}
+function setAvoid(id){if(!id){avoid=null;return}const r=$(id).getBoundingClientRect(),s=$('#stage').getBoundingClientRect();avoid={l:r.left-s.left-20,r:r.right-s.left+20,t:r.top-s.top-30,b:r.bottom-s.top+30}}
+
+/* ---------------- opening the gift ---------------- */
+/* ---------------- moving through the film ----------------
+   the same scroll as the union site: Lenis smooth scrolling (lerp .09) and the film scrubbed by the scroll with
+   a soft one-second catch-up, so it glides and settles by itself. Each moment has its own stretch of page. */
+let TL=null,lenis=null;const P={t:0};const PXS=TOUCH?44:52; // page height (vh) per unit of film
+/* how much page each second of each scene takes: moving moments a full share, quiet ones less, self-playing ones little */
+const WGT=[1,.5,1,.8,.75,.8,.6,.8,.6,.6,.5,1,.6,.9];let UT=0;SEG.forEach((s,i)=>{s.w=WGT[i];s.u0=UT;UT+=s.d*s.w;s.u1=UT});
+const uOfT=t=>{const s=SEG[segAt(Math.min(t,TOTAL-1e-6))];return s.u0+(Math.min(t,TOTAL)-s.t0)*s.w};
+const tOfU=u=>{for(const s of SEG)if(u<s.u1)return s.t0+(u-s.u0)/s.w;return TOTAL};
+$('#track').style.height=(UT*PXS+100)+'vh';
+let lastNow=performance.now(),scrolledOnce=false,autoSeg=null;
+/* some moments play by themselves once she reaches them: the silk lifting away, the satin pouring, the petals
+   parting, the envelope opening. The rest move with her finger. */
+const AUTO=[6,8,10,12].map(i=>SEG[i]);const AUTO_RATE=.85;
+const yOf=t=>(document.documentElement.scrollHeight-innerHeight)*uOfT(t)/UT;
+function startAuto(sg){autoSeg=sg;if(lenis)lenis.stop();document.documentElement.style.overflow='hidden';$('#hint').style.opacity=0}
+function endAuto(){const sg=autoSeg;autoSeg=null;const y=yOf(Math.min(TOTAL,sg.t1+.02));document.documentElement.style.overflow='';
+  if(lenis){lenis.start();lenis.scrollTo(y,{immediate:true,force:true})}else scrollTo(0,y);lastMove=performance.now()}
+function sync(){if(!TL)return;if(DEBUG&&window.__freeze){if(P.t!==TL.time())TL.time(P.t);return}const now=performance.now(),dt=Math.min(.1,(now-lastNow)/1000);lastNow=now;
+  if(autoSeg){const inDis=P.t>DIS.a-.1&&P.t<DIS.b;const nt=Math.min(autoSeg.t1,P.t+dt*(P.t<autoSeg.t0?AUTO_RATE*1.6:inDis?AUTO_RATE*.45:autoSeg===SEG[10]?1.05:AUTO_RATE));
+    const lim=reach(P.t,1);gate(nt>lim);P.t=Math.min(nt,Math.max(P.t,lim));if(P.t!==TL.time())TL.time(P.t);if(P.t>=autoSeg.t1)endAuto();return}
+  const max=document.documentElement.scrollHeight-innerHeight,y=lenis?lenis.scroll:scrollY;
+  const goal=max>0?tOfU(Math.max(0,Math.min(UT,y/max*UT))):0;
+  if(goal>P.t)for(const sg of AUTO){if(P.t<sg.t0+.03&&P.t>sg.t0-1.2&&goal>sg.t0+.005){startAuto(sg);return}}
+  if(goal!==lastGoal){if(Math.abs(goal-lastGoal)>.002)userDir=goal>lastGoal?1:-1;lastGoal=goal}
+  if(!snapping&&lenis&&idle()>650&&Math.abs(goal-P.t)<.02&&!resting(P.t)){const tg=snapTarget(P.t);if(tg!=null){snapping=true;const d=Math.abs(tg-P.t);
+    lenis.scrollTo(yOf(tg),{duration:Math.min(3.2,.9+d*.8),easing:x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,onComplete:()=>{snapping=false;lastMove=performance.now()}})}}
+  // a long fling: load the place she is going to, then go there, instead of playing everything in between
+  if(Math.abs(goal-P.t)>2.5){const gf=Math.min(NFR-2,Math.floor(goal*FR));jumpJ=gf>>2;camJ=jumpJ;camDir=goal>P.t?1:-1;
+    if(!needsFrame(goal)||(srcOf(gf)&&srcOf(gf+1))){P.t=goal;jumpJ=-1;dirty=true;gate(false)}else{gate(true);pump()}
+    if(P.t!==TL.time())TL.time(P.t);return}
+  jumpJ=-1;
+  let nt=P.t+(goal-P.t)*(1-Math.exp(-dt/.32));if(Math.abs(goal-nt)<.0008)nt=goal;
+  if(nt!==P.t){const dir=nt>P.t?1:-1,lim=reach(P.t,dir);if(dir!==camDir){camDir=dir;pump()}const blocked=dir>0?nt>lim:nt<lim;gate(blocked);if(blocked)nt=dir>0?Math.max(P.t,lim):Math.min(P.t,lim)}else gate(false);P.t=nt;
+  if(P.t!==TL.time())TL.time(P.t);
+  if(!scrolledOnce&&y>innerHeight*.15){scrolledOnce=true}
+  $('#hint').style.opacity=(scrolledOnce?(Math.abs(goal-P.t)<.01&&idle()>5000&&P.t<TOTAL-.5):Math.abs(goal-P.t)<.01)?1:0}
+let snapping=false,userDir=1,lastGoal=0,gateT=0,jumpJ=-1;const buf=$('#buf');
+function gate(on){if(on){if(!gateT)gateT=performance.now();STATS.gated++;if(performance.now()-gateT>350)buf.style.opacity=.9}else if(gateT){gateT=0;buf.style.opacity=0}}
+function resting(t){if(t>=TOTAL-.05||t<.05)return true;if(STOPS.some(x=>Math.abs(x-t)<.03))return true;
+  const s=SEG.find(s=>t>=s.t0&&t<s.t1);return !!(s&&s.k==='h'&&s.d>=.5&&t-s.t0>=(s.img==='rosefall'?.3:0))}
+function snapTarget(t){if(userDir>0){for(const x of STOPS)if(x>t+.02)return x;return TOTAL}let p=0;for(const x of STOPS)if(x<t-.02)p=x;return p}
+const unsnap=()=>{if(snapping){snapping=false}};addEventListener('wheel',unsnap,{passive:true});addEventListener('touchstart',unsnap,{passive:true});
+let lastMove=performance.now();addEventListener('scroll',()=>{lastMove=performance.now()},{passive:true});
+addEventListener('touchmove',e=>{if(autoSeg)e.preventDefault()},{passive:false});addEventListener('wheel',e=>{if(autoSeg)e.preventDefault()},{passive:false});const idle=()=>performance.now()-lastMove;
+function openGift(){if(started||!ready)return;started=true;try{au.preload='auto';musicOn()}catch(e){}
+  gsap.to('#gate',{opacity:0,duration:.6,onComplete:()=>$('#gate').remove()});
+  document.documentElement.style.overflow='';scrollTo(0,0);
+  TL=build();
+  lenis=window.Lenis?new Lenis({lerp:RM?.5:.09,smoothWheel:true}):null;
+  if(lenis){gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  AMB.a=.4;for(let i=0;i<Math.round(AMB.a*(TOUCH?22:34)*TP.amb);i++)spawnAmb(true);
+  // the first move plays by itself: the bow unties as she opens it, and the page shows it scrolls
+  const target=yOf(STOPS[0]);const o={y:0};
+  gsap.to(o,{y:target,duration:4,ease:'power1.inOut',delay:.2,onUpdate:()=>{lenis?lenis.scrollTo(o.y,{immediate:true}):scrollTo(0,o.y)},onComplete:()=>{lastMove=performance.now()-4000}});
+  setTimeout(()=>{for(const b of ['#snd','#more']){const e=$(b);e.style.visibility='visible';e.style.opacity=1}},4500);
+}
+$('#gate').addEventListener('click',openGift);
+addEventListener('keydown',e=>{if(!TL||!lenis||autoSeg)return;const k=e.key;let tg=null;
+  if(k==='ArrowDown'||k==='PageDown'||(k===' '&&!e.shiftKey)){tg=STOPS.find(x=>x>P.t+.05);if(tg==null)tg=TOTAL}
+  else if(k==='ArrowUp'||k==='PageUp'||(k===' '&&e.shiftKey)){tg=0;for(const x of STOPS)if(x<P.t-.05)tg=x}
+  else if(k==='Home')tg=0;else if(k==='End')tg=TOTAL;
+  if(tg!=null){e.preventDefault();userDir=tg>P.t?1:-1;lenis.scrollTo(yOf(tg),{duration:RM?.01:Math.min(3,1+Math.abs(tg-P.t)*.4)});lastMove=performance.now()}});
+if(DEBUG)window.__mimi={PF,get tier(){return TP.name},STATS,P,SEG,STOPS,FT,get lenis(){return lenis},get TL(){return TL},setTier,yOf};
+$('#more').addEventListener('click',()=>{burst(TOUCH?28:44);try{chime()}catch(e){report(e)}if(navigator.vibrate)try{navigator.vibrate(10)}catch(e){}});
+}
+</script>
+</body>
+</html>
