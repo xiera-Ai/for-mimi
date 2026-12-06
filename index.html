@@ -358,6 +358,14 @@ function sched(){const beat=60/58;while(nextT<AC.currentTime+1.6){const c=PROG[s
 const snd=$('#snd');
 /* the music: Chopin, Nocturne in E-flat major Op. 9 No. 2, played by Frank Lévy (Musopen, public domain) */
 const au=$('#music');
+/* the best recording (320 kbps) comes in three parts, because GitHub's web upload only takes small files. It loads
+   quietly in the background and takes over from the lighter 96 kbps file as soon as it is in, even mid-song. */
+(()=>{Promise.all([1,2,3].map(i=>fetch('music_hq_'+i+'.mp3',{priority:'low'}).then(r=>{if(!r.ok)throw 0;return r.blob()}))).then(bs=>{
+  const u=URL.createObjectURL(new Blob(bs,{type:'audio/mpeg'}));
+  if(!started||(au.paused&&!playing)){au.src=u;return}
+  const t=au.currentTime;gsap.killTweensOf(au);gsap.to(au,{volume:0,duration:.5,onComplete:()=>{au.src=u;
+    const go=()=>{try{au.currentTime=t+.5}catch(e){}const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{});gsap.to(au,{volume:.9,duration:1.2})};
+    if(au.readyState>=1)go();else au.addEventListener('loadedmetadata',go,{once:true})}})}).catch(()=>{})})();
 function setSnd(on){snd.classList.toggle('off',!on);snd.setAttribute('aria-pressed',on?'true':'false')}
 function musicOn(){try{initAudio();if(AC.state!=='running')AC.resume().catch(()=>{})}catch(e){}playing=true;setSnd(true);
   try{au.volume=0;const pr=au.play();gsap.killTweensOf(au);gsap.to(au,{volume:.9,duration:3});
