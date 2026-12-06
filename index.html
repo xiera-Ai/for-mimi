@@ -9,7 +9,11 @@
 <meta property="og:title" content="For Mimi">
 <meta property="og:description" content="A gift wrapped in silk, sealed with love.">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://xiera-ai.github.io/for-mimi/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://xiera-ai.github.io/for-mimi/og.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%236d1229'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-style='italic' font-size='34' text-anchor='middle' fill='%23e7cf9c'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="f001.webp" as="fetch" crossorigin>
 <link rel="preload" href="font_saintdelafield.woff2" as="font" type="font/woff2" crossorigin>
@@ -70,14 +74,14 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 .m{position:absolute;left:9%;right:9%;margin:0;opacity:0;isolation:isolate;text-align:center;font-family:var(--serif);font-style:italic;font-weight:500;
   font-size:clamp(30px,8.9vw,50px);line-height:1.06;letter-spacing:-.005em;text-wrap:balance;color:var(--wine)}
 .m em{font-style:italic;color:var(--garnet)}
-.m small{display:flex;align-items:center;justify-content:center;gap:.7em;font-family:var(--caps);font-style:normal;font-weight:500;font-size:11px;letter-spacing:.42em;color:var(--gold);margin-bottom:1.1em;padding-left:.42em}
+.m small{display:flex;align-items:center;justify-content:center;gap:.7em;font-family:var(--caps);font-style:normal;font-weight:500;font-size:12.5px;letter-spacing:.42em;color:#8a6530;margin-bottom:1.1em;padding-left:.42em}
 .m small:before,.m small:after{content:"";width:28px;height:1px;background:currentColor;opacity:.7}
 .m.navy{color:var(--navy)}.m.navy em{color:var(--garnet)}
 .m.lite{color:var(--ivory);text-shadow:0 2px 14px rgba(40,4,14,.5)}.m.lite em{color:var(--gold2)}.m.lite small{color:var(--gold2)}
 .w{display:inline-block;vertical-align:top;overflow:hidden;padding:.06em .05em .16em;margin:-.06em 0 -.16em}.w>span{display:inline-block;will-change:transform,opacity}
 #nameBox{position:absolute;left:0;right:0;top:7%;text-align:center;opacity:0}
 #nm{display:block;font-family:var(--hand);font-size:clamp(96px,33vw,170px);line-height:1;color:var(--wine);text-shadow:0 10px 40px rgba(91,14,34,.12);padding:0 .2em}
-#sub{display:block;font-family:var(--caps);font-size:clamp(10px,2.9vw,13px);letter-spacing:.38em;color:#9a7444;margin-top:.2em;padding-left:.38em}
+#sub{display:block;font-family:var(--caps);font-size:clamp(12px,3.4vw,15px);letter-spacing:.38em;color:#6e4f26;text-shadow:0 1px 8px rgba(255,248,240,.85);margin-top:.2em;padding-left:.38em}
 .scrim{position:absolute;left:-8%;right:-8%;top:-45%;bottom:-45%;z-index:-1;background:radial-gradient(closest-side,rgba(50,4,16,.42),transparent 75%);opacity:0}
 
 #fx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
@@ -85,7 +89,7 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 /* gate */
 #gate{position:absolute;inset:0;z-index:6;display:grid;align-content:space-between;justify-items:center;padding:max(11%,calc(env(safe-area-inset-top) + 44px)) 8% max(9%,calc(env(safe-area-inset-bottom) + 28px));cursor:pointer}
 #gate .for{text-align:center;color:var(--wine)}
-#gate .for small{display:block;font-family:var(--caps);font-size:clamp(10px,2.8vw,12px);letter-spacing:.45em;color:var(--gold);padding-left:.45em}
+#gate .for small{display:block;font-family:var(--caps);font-size:clamp(11px,3.1vw,13px);letter-spacing:.45em;color:#8a6530;padding-left:.45em}
 #gate .for b{display:block;font-weight:400;font-family:var(--hand);font-size:clamp(84px,28vw,140px);line-height:1;margin:.05em 0 .02em;padding:0 .2em}
 #gate .for span{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(17px,4.8vw,22px);color:#7a4d58}
 #open{min-height:54px;padding:15px 30px 15px 34px;border-radius:999px;background:linear-gradient(180deg,#6d1229,#4f0b1d);color:var(--ivory);font-family:var(--caps);font-size:12px;letter-spacing:.32em;
@@ -118,7 +122,7 @@ img{-webkit-user-drag:none;user-select:none;pointer-events:none}
 <div id="stage">
   <canvas id="film" aria-hidden="true"></canvas>
   <div class="ov" aria-hidden="true"><div id="img"><div id="imgz"><div id="envText"><small>FOR</small><b>Mimi</b><i>with all my love</i></div></div></div></div>
-  <div class="ov" id="end" aria-hidden="true">
+  <div class="ov" id="end">
     <div id="endBg"></div>
     <div id="letter"><div class="paper"></div><div class="tx">
       <div class="to">Mimi,</div><div class="orn"><i></i></div>
@@ -329,7 +333,7 @@ function drawFx(dt){
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];
     if(p.amb){p.ph+=dt;p.x+=Math.sin(p.ph*1.1)*p.sw*dt;p.y+=p.vy*dt;p.a=Math.min(1,p.a+dt*1.2);if(p.y>SH+80){kill(i);continue}}
     else{p.vy+=480*dt;p.vx*=.986;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;p.a=p.grow?Math.min(1,p.a+dt*3,p.life*1.3):Math.min(1,p.life*1.3);if(p.life<=0||p.y>SH+160){kill(i);continue}}
-    let a=p.a;if(avoid&&p.amb&&p.x>avoid.l&&p.x<avoid.r&&p.y>avoid.t&&p.y<avoid.b)a*=.12;if(a<.01)continue;
+    let a=p.a;if(avoid&&p.x>avoid.l&&p.x<avoid.r&&p.y>avoid.t&&p.y<avoid.b)a*=p.amb?.12:.15;if(a<.01)continue;
     p.r+=p.vr*dt;const cs=Math.cos(p.r)*D,sn=Math.sin(p.r)*D;
     if(p.at){p.f+=p.vf*dt;const im=p.at;if(im.naturalWidth){const fi=((Math.floor(p.f)%50)+50)%50,S=im.naturalWidth/10;fc.setTransform(cs,sn,-sn,cs,p.x*D,p.y*D);fc.globalAlpha=a;fc.drawImage(im,(fi%10)*S,Math.floor(fi/10)*S,S,S,-p.z/2,-p.z/2,p.z,p.z)}}
     else{p.fl+=p.vf*dt;const im=p.im;if(im.naturalWidth){const w=p.z,h=w*im.naturalHeight/im.naturalWidth,c=Math.abs(Math.cos(p.fl)),sx=Math.max(.15,c);fc.setTransform(cs*sx,sn*sx,-sn,cs,p.x*D,p.y*D);fc.globalAlpha=a*(.72+.28*c);fc.drawImage(im,-w/2,-h/2,w,h)}}}
