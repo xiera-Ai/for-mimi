@@ -423,7 +423,7 @@ function build(){
   say('#t3',at(4)+3.3,at(6)+.3);
   say('#t4',at(7)+.15,at(8)+.2);
   say('#t5',at(9)+.15,at(9)+2.05);
-  say('#t6',at(9)+2.1,at(10)+.25);
+  say('#t6',at(9)+2.1,at(10)+2.4);
   let lastBurst=-1;tl.call(()=>{const now=performance.now();if(now-lastBurst>3000&&P.t>at(4)+2.5){lastBurst=now;burst(TOUCH?26:40)}},null,at(4)+2.6);
   // a soft burst of real petals while the falling petals settle into a carpet over the roses
   let lastBurst2=-1;tl.call(()=>{const now=performance.now();if(now-lastBurst2>3000){lastBurst2=now;burst(TOUCH?30:46)}},null,at(10)+3.2);
@@ -460,7 +460,7 @@ function setAvoid(id){if(!id){avoid=null;return}const r=$(id).getBoundingClientR
    a soft one-second catch-up, so it glides and settles by itself. Each moment has its own stretch of page. */
 let TL=null,lenis=null;const P={t:0};const PXS=TOUCH?44:52; // page height (vh) per unit of film
 /* how much page each second of each scene takes: moving moments a full share, quiet ones less, self-playing ones little */
-const WGT=[1,.5,1,.8,.75,.8,.6,.8,.6,.6,.5,1,.6,.9];let UT=0;SEG.forEach((s,i)=>{s.w=WGT[i];s.u0=UT;UT+=s.d*s.w;s.u1=UT});
+const WGT=[1,.5,1,.8,.75,.8,.6,.8,.6,1,.5,1,.6,.9];let UT=0;SEG.forEach((s,i)=>{s.w=WGT[i];s.u0=UT;UT+=s.d*s.w;s.u1=UT});
 const uOfT=t=>{const s=SEG[segAt(Math.min(t,TOTAL-1e-6))];return s.u0+(Math.min(t,TOTAL)-s.t0)*s.w};
 const tOfU=u=>{for(const s of SEG)if(u<s.u1)return s.t0+(u-s.u0)/s.w;return TOTAL};
 $('#track').style.height=(UT*PXS+100)+'vh';
@@ -477,7 +477,7 @@ function sync(){if(!TL)return;if(DEBUG&&window.__freeze){if(P.t!==TL.time())TL.t
     const lim=reach(P.t,1);gate(nt>lim);P.t=Math.min(nt,Math.max(P.t,lim));if(P.t!==TL.time())TL.time(P.t);if(P.t>=autoSeg.t1)endAuto();return}
   const max=document.documentElement.scrollHeight-innerHeight,y=lenis?lenis.scroll:scrollY;
   const goal=max>0?tOfU(Math.max(0,Math.min(UT,y/max*UT))):0;
-  if(goal>P.t)for(const sg of AUTO){if(P.t<sg.t0+.03&&P.t>sg.t0-1.2&&goal>sg.t0+.005){startAuto(sg);return}}
+  if(goal>P.t)for(const sg of AUTO){if(P.t<sg.t0+.03&&P.t>sg.t0-.5&&goal>sg.t0+.005){startAuto(sg);return}}
   if(goal!==lastGoal){if(Math.abs(goal-lastGoal)>.002)userDir=goal>lastGoal?1:-1;lastGoal=goal}
   if(false&&!snapping&&lenis&&idle()>650&&Math.abs(goal-P.t)<.02&&!resting(P.t)){const tg=snapTarget(P.t);if(tg!=null){snapping=true;const d=Math.abs(tg-P.t);
     lenis.scrollTo(yOf(tg),{duration:Math.min(3.2,.9+d*.8),easing:x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,onComplete:()=>{snapping=false;lastMove=performance.now()}})}}
