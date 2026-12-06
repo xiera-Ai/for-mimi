@@ -467,19 +467,19 @@ $('#track').style.height=(UT*PXS+100)+'vh';
 let lastNow=performance.now(),scrolledOnce=false,autoSeg=null;
 /* some moments play by themselves once she reaches them: the silk lifting away, the satin pouring, the petals
    parting, the envelope opening. The rest move with her finger. */
-const AUTO=[6,8,10,12].map(i=>SEG[i]);const AUTO_RATE=.85;
+const AUTO=[6,8,10,12,13].map(i=>SEG[i]);const AUTO_RATE=.85;
 const yOf=t=>(document.documentElement.scrollHeight-innerHeight)*uOfT(t)/UT;
 function startAuto(sg){autoSeg=sg;if(lenis)lenis.stop();document.documentElement.style.overflow='hidden';$('#hint').style.opacity=0}
 function endAuto(){const sg=autoSeg;autoSeg=null;const y=yOf(Math.min(TOTAL,sg.t1+.02));document.documentElement.style.overflow='';
   if(lenis){lenis.start();lenis.scrollTo(y,{immediate:true,force:true})}else scrollTo(0,y);lastMove=performance.now()}
 function sync(){if(!TL)return;if(DEBUG&&window.__freeze){if(P.t!==TL.time())TL.time(P.t);return}const now=performance.now(),dt=Math.min(.1,(now-lastNow)/1000);lastNow=now;
-  if(autoSeg){const inDis=P.t>DIS.a-.1&&P.t<DIS.b;const nt=Math.min(autoSeg.t1,P.t+dt*(P.t<autoSeg.t0?AUTO_RATE*1.6:inDis?AUTO_RATE*.45:autoSeg===SEG[10]?1.05:AUTO_RATE));
+  if(autoSeg){const inDis=P.t>DIS.a-.1&&P.t<DIS.b;const nt=Math.min(autoSeg.t1,P.t+dt*(P.t<autoSeg.t0?AUTO_RATE*1.6:inDis?AUTO_RATE*.45:autoSeg===SEG[10]?1.05:autoSeg===SEG[13]?1:AUTO_RATE));
     const lim=reach(P.t,1);gate(nt>lim);P.t=Math.min(nt,Math.max(P.t,lim));if(P.t!==TL.time())TL.time(P.t);if(P.t>=autoSeg.t1)endAuto();return}
   const max=document.documentElement.scrollHeight-innerHeight,y=lenis?lenis.scroll:scrollY;
   const goal=max>0?tOfU(Math.max(0,Math.min(UT,y/max*UT))):0;
   if(goal>P.t)for(const sg of AUTO){if(P.t<sg.t0+.03&&P.t>sg.t0-1.2&&goal>sg.t0+.005){startAuto(sg);return}}
   if(goal!==lastGoal){if(Math.abs(goal-lastGoal)>.002)userDir=goal>lastGoal?1:-1;lastGoal=goal}
-  if(!snapping&&lenis&&idle()>650&&Math.abs(goal-P.t)<.02&&!resting(P.t)){const tg=snapTarget(P.t);if(tg!=null){snapping=true;const d=Math.abs(tg-P.t);
+  if(false&&!snapping&&lenis&&idle()>650&&Math.abs(goal-P.t)<.02&&!resting(P.t)){const tg=snapTarget(P.t);if(tg!=null){snapping=true;const d=Math.abs(tg-P.t);
     lenis.scrollTo(yOf(tg),{duration:Math.min(3.2,.9+d*.8),easing:x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,onComplete:()=>{snapping=false;lastMove=performance.now()}})}}
   // a long fling: load the place she is going to, then go there, instead of playing everything in between
   if(Math.abs(goal-P.t)>2.5){const gf=Math.min(NFR-2,Math.floor(goal*FR));jumpJ=gf>>2;camJ=jumpJ;camDir=goal>P.t?1:-1;
